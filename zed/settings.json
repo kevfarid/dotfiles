@@ -67,7 +67,7 @@
   },
   "icon_theme": {
     "mode": "dark",
-    "light": "Catppuccin Macchiato",
+    "light": "Catppuccin Latte",
     "dark": "Symbols Icon Theme",
   },
   "vim_mode": true,
@@ -77,7 +77,7 @@
   "theme": {
     "mode": "dark",
     "light": "Rosé Pine",
-    "dark": "Catppuccin Espresso (Blur) [Heavy]"
+    "dark": "Neux Dark (Blur)"
   },
   "diagnostics": {
     "inline": {
