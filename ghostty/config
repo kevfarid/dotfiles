@@ -25,7 +25,8 @@ command = /opt/homebrew/bin/fish --login
 # └──────────────────────────────────────────────────────────────────────────────┘
 
 background-opacity = 0.95
-background-blur-radius = 20
+# Blur makes WindowServer recomposite the window every frame (input lag).
+# background-blur-radius = 20
 
 macos-window-shadow = false
 macos-titlebar-style = hidden
@@ -51,7 +52,9 @@ gtk-tabs-location = hidden
 # │                                  SHADER                                      │
 # └──────────────────────────────────────────────────────────────────────────────┘
 
-custom-shader = shaders/cursor_smear_gentleman.glsl
+# Disabled for speed: the animated shader re-renders the whole terminal every
+# frame (high WindowServer/GPU load, laggy typing in tmux). Re-enable if wanted.
+# custom-shader = shaders/cursor_smear_gentleman.glsl
 
 
 # ┌──────────────────────────────────────────────────────────────────────────────┐

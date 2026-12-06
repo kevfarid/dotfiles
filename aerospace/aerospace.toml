@@ -352,6 +352,10 @@ run = ["move-node-to-workspace 0"]
 if.app-id = "com.mitchellh.ghostty"
 run = ["move-node-to-workspace 0"]
 
+[[on-window-detected]]
+if.app-id = "ai.neux.telar"
+run = ["move-node-to-workspace 0"]
+
 # Workspace 7 apps (design)
 # =============================================
 [[on-window-detected]]
