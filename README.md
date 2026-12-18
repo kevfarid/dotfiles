@@ -6,9 +6,37 @@ daily workflow.
 ## 🛠 Stack
 
 ### 🖥️ Window management
-- [AeroSpace](https://github.com/nikitabobko/AeroSpace) – i3-like tiling window manager. Workspaces are numbered `1..9,0`.
-- [SketchyBar](https://github.com/FelixKratz/SketchyBar) – status bar, configured in Lua (SbarLua). Shows the focused AeroSpace workspace and the apps open in it.
-- [JankyBorders](https://github.com/FelixKratz/JankyBorders) – colored border around the focused window.
+
+Two tiling window managers are configured; run whichever you prefer. Both use
+workspaces numbered `1..9,0`, so the muscle memory carries over.
+
+- [OmniWM](https://omniwm.app/) – tiling window manager for macOS. Set to the
+  `dwindle` (BSP) layout, with system utilities floating by default and its own
+  status bar off in favour of SketchyBar. Needs `general.ipcEnabled = true`
+  for `omniwmctl` and for the SketchyBar bridge below.
+- [AeroSpace](https://github.com/nikitabobko/AeroSpace) – i3-like tiling window
+  manager.
+- [SketchyBar](https://github.com/FelixKratz/SketchyBar) – status bar,
+  configured in Lua (SbarLua). Shows the focused workspace and the apps open in
+  it. It picks its backend from whichever WM is running (`pgrep`), so no edit is
+  needed when switching; `SKETCHYBAR_WM=aerospace|omniwm` overrides the probe.
+- [JankyBorders](https://github.com/FelixKratz/JankyBorders) – colored border
+  around the focused window. Only needed under AeroSpace: OmniWM draws its own
+  borders, configured to match `borders/bordersrc`.
+
+#### Editing OmniWM's config
+
+`omniwm/settings.luau` is written by the app's GUI and reloaded live, so most
+edits apply without a restart. One exception and three traps:
+
+- The **workspace list** is only read at launch. Restart OmniWM after changing it.
+- A workspace **cannot be named `"0"`** — OmniWM ignores it silently. The tenth
+  one is `name = "10"` with `displayName = "0"`.
+- `gaps.outer.top` is measured from the **physical top of the screen**, not from
+  below the menu bar, so any value under `menuBarHeight` (32) does nothing. It is
+  `56` here to clear SketchyBar, whose canvas ends at `y=40`.
+- `gaps.fullscreenUsesOuterGaps` must stay `true`, or a lone window ignores every
+  gap and sits 2px from the edges.
 
 ### 🖥️ Shell & Terminal
 - [Ghostty](https://ghostty.org/) – GPU-accelerated terminal.
@@ -30,6 +58,13 @@ cd ~/.dotfiles
 
 `install.sh` symlinks each tool's config directory into `~/.config/<tool>`
 (see `setup/symlinks.sh` for the full list) plus `starship.toml` and `.zshrc`.
+
+`setup/omniwm.sh` then installs the launch agent that forwards OmniWM workspace
+events to SketchyBar, so the bar reacts immediately instead of falling back to
+its 5s poll. It is skipped when `omniwmctl` is not installed.
+
+Everything under `omniwm/` that the app generates is gitignored: the `*.d.luau`
+type definitions and `shell/default/`, the stock shell bundle it ships.
 
 SketchyBar's Lua config additionally needs its own dependencies (Lua,
 SbarLua, fonts) — see `sketchybar/helpers/install.sh` before starting it.
