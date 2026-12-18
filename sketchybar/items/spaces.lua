@@ -2,11 +2,43 @@ local colors = require("colors")
 local settings = require("settings")
 local app_icons = require("helpers.app_icons")
 
--- Window manager backend. Swap to spaces_aerospace / spaces_omniwm and restart
--- sketchybar to switch. All modules expose: events, list_workspaces_cmd(),
--- fetch_state_cmd(), click_cmd(id), display_label(id).
-local backend = require("items.spaces_aerospace")
--- local backend = require("items.spaces_omniwm")
+-- Window manager backend, picked from whichever WM is actually running so the
+-- same config works under either one; restart sketchybar after switching WM.
+-- All modules expose: events, list_workspaces_cmd(), fetch_state_cmd(),
+-- click_cmd(id), display_label(id).
+--
+-- Set SKETCHYBAR_WM=aerospace|omniwm to override the probe (useful when both
+-- are running, or when starting sketchybar before the WM is up).
+local function detect_backend()
+	local forced = os.getenv("SKETCHYBAR_WM")
+	if forced == "aerospace" or forced == "omniwm" then
+		return forced
+	end
+
+	local function running(process_name)
+		local handle = io.popen("/usr/bin/pgrep -x " .. process_name .. " >/dev/null 2>&1; echo $?")
+		if not handle then
+			return false
+		end
+		local status = handle:read("*a")
+		handle:close()
+		return status:match("^0") ~= nil
+	end
+
+	-- AeroSpace first: it was the original backend, so it wins a tie.
+	if running("AeroSpace") then
+		return "aerospace"
+	elseif running("OmniWM") then
+		return "omniwm"
+	end
+
+	-- Neither up yet. Fall back to omniwm so a late-starting WM still lands on
+	-- a backend whose queries fail harmlessly until the routine event retries.
+	return "omniwm"
+end
+
+local backend_name = detect_backend()
+local backend = require("items.spaces_" .. backend_name)
 
 -- Horizontal padding (in px) on each side of a space pill. Tweak to change pill widths.
 local pill_padding = {
