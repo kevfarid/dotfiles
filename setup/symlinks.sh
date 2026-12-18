@@ -22,6 +22,7 @@ link() {
 
 config_dirs=(
   aerospace
+  omniwm
   sketchybar
   borders
   zed

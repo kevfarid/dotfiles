@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kev.omniwm-sketchybar</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/omniwmctl</string>
+        <string>watch</string>
+        <string>active-workspace,windows-changed,focus</string>
+        <string>--reconnect</string>
+        <string>--exec</string>
+        <string>/opt/homebrew/bin/sketchybar</string>
+        <string>--trigger</string>
+        <string>omniwm_workspace_change</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardErrorPath</key>
+    <string>/tmp/omniwm-sketchybar.err.log</string>
+</dict>
+</plist>
