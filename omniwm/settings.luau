@@ -211,7 +211,7 @@ local settings: OmniWMSettings = {
     general = {
         animationSpeed = 1,
         animationsEnabled = true,
-        defaultLayoutType = "dwindle",
+        defaultLayoutType = "niri",
         focusBorderFadeIn = false,
         focusBorderFadeInDuration = 0.12,
         hotkeysEnabled = true,
@@ -1299,8 +1299,9 @@ local settings: OmniWMSettings = {
             0.3333333333333333,
             0.5,
             0.6666666666666666,
+            0.8,
         },
-        defaultContainerPrimarySpan = 0.5,
+        defaultContainerPrimarySpan = 0.8,
         edgeGaps = true,
         edgePeekPercent = 0,
         fitToVisibleContainerCount = false,
@@ -1442,7 +1443,7 @@ local settings: OmniWMSettings = {
     workspaces = {
         {
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1458,7 +1459,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1466,7 +1467,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "248AA883-2261-4D45-943C-79C0E46A232B",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1474,7 +1475,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "8B8C45D6-CE9E-41D9-BD50-BE4989D5E3DE",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1482,7 +1483,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "5953F2BF-A378-4266-91B2-287174C4FA4D",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -1490,7 +1491,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "A7D5E104-6985-4516-8ED5-07F144F2A33D",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -1498,7 +1499,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "0E18F6B0-345A-4078-8B21-33641F07A861",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1506,7 +1507,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1515,7 +1516,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "0",
             id = "C86862D9-C844-44EA-8A5D-45075655141A",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },

@@ -11,8 +11,11 @@ Two tiling window managers are configured; run whichever you prefer. Both use
 workspaces numbered `1..9,0`, so the muscle memory carries over.
 
 - [OmniWM](https://omniwm.app/) – tiling window manager for macOS. Set to the
-  `dwindle` (BSP) layout, with system utilities floating by default and its own
-  status bar off in favour of SketchyBar. Needs `general.ipcEnabled = true`
+  `niri` scrolling layout, where windows form a horizontal strip of columns you
+  scroll through rather than a grid that subdivides. New columns take 80% of the
+  usable width (`niri.defaultContainerPrimarySpan`); `Option+.` / `Option+,`
+  cycle through the presets. System utilities float by default, and OmniWM's own
+  status bar is off in favour of SketchyBar. Needs `general.ipcEnabled = true`
   for `omniwmctl` and for the SketchyBar bridge below.
 - [AeroSpace](https://github.com/nikitabobko/AeroSpace) – i3-like tiling window
   manager.
@@ -30,6 +33,7 @@ workspaces numbered `1..9,0`, so the muscle memory carries over.
 edits apply without a restart. One exception and three traps:
 
 - The **workspace list** is only read at launch. Restart OmniWM after changing it.
+  Changing an existing workspace's `layoutType` does apply live, though.
 - A workspace **cannot be named `"0"`** — OmniWM ignores it silently. The tenth
   one is `name = "10"` with `displayName = "0"`.
 - `gaps.outer.top` is measured from the **physical top of the screen**, not from
